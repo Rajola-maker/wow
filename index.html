@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Midnight Whispers | A Journey to Your Heart</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,600&family=Montserrat:wght@300;400;500;600&family=Dancing+Script:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background: #0a0a1a;
+}
+
+/* Background layer with stunning, seductive landscapes */
+#bg-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center center;
+    transition: background-image 1.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    z-index: -2;
+}
+
+/* Soft romantic gradient overlay - keeps images visible while enhancing text */
+#bg-layer::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.55) 100%);
+    pointer-events: none;
+}
+
+/* Window containers */
+.window {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.65s ease, visibility 0s linear 0.65s;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.window.active {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.65s ease, visibility 0s linear 0s;
+    animation: fadeSlideUp 0.7s ease-out;
+}
+
+@keyframes fadeSlideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Typography with seductive elegance */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    font-style: italic;
+    background: linear-gradient(135deg, #f5e6d3, #ffc0a9);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.4);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.3px;
+}
+
+.romantic-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 2.2rem;
+    color: #ffb7b0;
+    margin-bottom: 0.75rem;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    font-weight: 600;
+}
+
+p {
+    color: rgba(255,250,240,0.95);
+    font-size: 1.05rem;
+    max-width: 550px;
+    margin: 1rem auto;
+    line-height: 1.65;
+    font-weight: 500;
+    text-shadow: 1px 1px 10px rgba(0,0,0,0.6);
+    backdrop-filter: blur(2px);
+    padding: 0 1rem;
+}
+
+/* Form elements - sensual design */
+input, textarea {
+    background: rgba(20, 15, 28, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1.5px solid rgba(255, 180, 160, 0.6);
+    padding: 14px 24px;
+    color: #fff0e6;
+    border-radius: 50px;
+    width: 100%;
+    max-width: 360px;
+    outline: none;
+    margin: 10px auto;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    font-weight: 400;
+}
+
+textarea {
+    border-radius: 28px;
+    resize: vertical;
+    min-height: 90px;
+    text-align: left;
+}
+
+input:focus, textarea:focus {
+    border-color: #ff8c7a;
+    box-shadow: 0 0 20px rgba(255, 140, 122, 0.4);
+    background: rgba(30, 20, 38, 0.85);
+    transform: scale(1.01);
+}
+
+/* Buttons with allure */
+.btn-group {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 28px;
+}
+
+button {
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(8px);
+    border: 1.5px solid rgba(255, 200, 190, 0.8);
+    padding: 12px 32px;
+    color: #fff5ee;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
+    font-family: 'Montserrat', sans-serif;
+}
+
+button:hover {
+    background: #d45c4a;
+    border-color: #ffddcc;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.3);
+    color: white;
+}
+
+button.special {
+    background: #c94f3a;
+    border-color: #ffbcac;
+    animation: gentleGlow 2s infinite;
+    box-shadow: 0 0 10px rgba(201, 79, 58, 0.5);
+}
+
+@keyframes gentleGlow {
+    0% { box-shadow: 0 0 0 0 rgba(201, 79, 58, 0.5); }
+    70% { box-shadow: 0 0 0 12px rgba(201, 79, 58, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(201, 79, 58, 0); }
+}
+
+/* Secret Gift Grid - seductive surprise */
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    width: 90%;
+    max-width: 600px;
+    margin: 28px auto;
+}
+
+.gift-item {
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(145deg, rgba(180, 70, 60, 0.75), rgba(140, 45, 35, 0.85));
+    border: 2px solid #ffc5b0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    cursor: pointer;
+    border-radius: 24px;
+    backdrop-filter: blur(4px);
+    transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.2);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.3);
+}
+
+.gift-item:hover {
+    transform: scale(1.07) rotate(1deg);
+    background: #c95c48;
+    box-shadow: 0 15px 28px rgba(0,0,0,0.4);
+    border-color: #ffe0cc;
+}
+
+#result-img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ffbc9f;
+    margin: 15px auto;
+    display: none;
+    animation: softReveal 0.6s cubic-bezier(0.2, 1.1, 0.4, 1);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+@keyframes softReveal {
+    0% { transform: scale(0) rotate(-5deg); opacity: 0; }
+    80% { transform: scale(1.03); }
+    100% { transform: scale(1) rotate(0); opacity: 1; }
+}
+
+/* Floating elements - rose petals and whispers */
+.floating-petal {
+    position: absolute;
+    pointer-events: none;
+    z-index: 999;
+    animation: floatDrift 5s linear forwards;
+    font-size: 1.2rem;
+}
+
+@keyframes floatDrift {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-10vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.copyright {
+    position: absolute;
+    bottom: 18px;
+    font-size: 0.65rem;
+    color: #ffddd0;
+    text-shadow: 1px 1px 4px black;
+    letter-spacing: 1px;
+    background: rgba(0,0,0,0.25);
+    padding: 4px 12px;
+    border-radius: 30px;
+    backdrop-filter: blur(2px);
+}
+
+/* scroll styling */
+.window::-webkit-scrollbar {
+    width: 3px;
+}
+.window::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2);
+}
+.window::-webkit-scrollbar-thumb {
+    background: #c95c48;
+    border-radius: 10px;
+}
+
+@media (max-width: 650px) {
+    h1 { font-size: 1.9rem; }
+    .romantic-text { font-size: 1.6rem; }
+    .gift-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    button { padding: 9px 20px; font-size: 0.75rem; }
+    p { font-size: 0.9rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Sensual background music - smooth, ambient, alluring -->
+<audio id="ambient-music" loop preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_3c6c6b2f2c.mp3?filename=lofi-rainy-day-119204.mp3" type="audio/mpeg">
+</audio>
+
+<div id="bg-layer"></div>
+
+<!-- JOURNEY WINDOWS - Seduction Path -->
+<div id="w1" class="window active" data-bg="https://images.pexels.com/photos/1571453/pexels-photo-1571453.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">A Secret Awaits</div>
+    <h1>The Language of Desire</h1>
+    <p>Some encounters are written in the stars. Close your eyes, feel the moment — let your curiosity guide you into a world meant for two.</p>
+    <button onclick="startJourney()">Enter the Mystery 🌙</button>
+    <div class="copyright">✦ whispers of the heart ✦</div>
+</div>
+
+<div id="w2" class="window" data-bg="https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>Your Name, Like a Melody</h1>
+    <p>I want to know the name that lingers on my thoughts. Share it with me.</p>
+    <input type="text" id="v_name" placeholder="What should I call you?">
+    <button onclick="validateNext('v_name', 'w3')">Whisper It to Me</button>
+</div>
+
+<div id="w3" class="window" data-bg="https://images.pexels.com/photos/1036856/pexels-photo-1036856.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">The First Glimpse</div>
+    <h1>That Moment</h1>
+    <p>If you had to describe the first time you felt drawn to someone — what does that feeling taste like?</p>
+    <textarea id="v_spark" placeholder="Describe that magnetic pull..."></textarea>
+    <button onclick="validateNext('v_spark', 'w4')">Let Me Feel It</button>
+</div>
+
+<div id="w4" class="window" data-bg="https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>The Temptation Question</h1>
+    <p>If I told you I could read your deepest desires just by looking into your eyes, would you let me try?</p>
+    <div class="btn-group">
+        <button class="special" onclick="next('w5')">Yes — Let's Play</button>
+        <button onclick="next('n1')">Maybe Later</button>
+    </div>
+</div>
+
+<div id="w5" class="window" data-bg="https://images.pexels.com/photos/1449775/pexels-photo-1449775.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>Where Would You Take Me?</h1>
+    <p>If tonight was ours — no rules, no limits — where would you want to run away with me?</p>
+    <input type="text" id="v_dest" placeholder="A hidden beach, a rooftop, a dream...">
+    <button onclick="validateNext('v_dest', 'w6')">Take Me There</button>
+</div>
+
+<div id="w6" class="window" data-bg="https://images.pexels.com/photos/2240764/pexels-photo-2240764.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <div class="romantic-text">Magnetic Chemistry</div>
+    <h1>What Draws You In?</h1>
+    <p>Is it the mystery in my eyes, the way I speak, or something deeper? Tell me the quality that makes you crave more.</p>
+    <textarea id="v_like" placeholder="I'm captivated by..."></textarea>
+    <button onclick="validateNext('v_like', 'w7')">I'm Intrigued</button>
+</div>
+
+<div id="w7" class="window" data-bg="https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>A Secret Between Us</h1>
+    <p>Tell me something you've never told anyone — a hidden fantasy, a secret wish. I'll keep it safe.</p>
+    <textarea id="v_secret" placeholder="Your unspoken desire..."></textarea>
+    <button onclick="validateNext('v_secret', 'w8')">Lock It With Me</button>
+</div>
+
+<div id="w8" class="window" data-bg="https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>The Final Key</h1>
+    <p>To unlock the treasury of hidden pleasures, type the words that open the door: "take me deeper"</p>
+    <input type="text" id="v_pass" placeholder="✧ speak the phrase ✧">
+    <button onclick="checkPass()">Unlock Desire</button>
+</div>
+
+<div id="w10" class="window" data-bg="https://images.pexels.com/photos/1850619/pexels-photo-1850619.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1 id="gift-h">✦ Chamber of Surprises ✦</h1>
+    <p>Pick a gift — each holds a promise of pleasure, connection, or a moment just for us.</p>
+    <img id="result-img" src="" alt="Reveal">
+    <div class="gift-grid" id="grid"></div>
+    <button id="claim" style="display:none" class="special" onclick="sendRevelation()">💫 Claim Your Revelation 💫</button>
+</div>
+
+<div id="n1" class="window" data-bg="https://images.pexels.com/photos/1520760/pexels-photo-1520760.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>Patience is a Virtue</h1>
+    <p>Some doors open slowly. Let's walk this path at your rhythm.</p>
+    <button onclick="next('n2')">Let's Continue Gently</button>
+</div>
+
+<div id="n2" class="window" data-bg="https://images.pexels.com/photos/132037/pexels-photo-132037.jpeg?auto=compress&cs=tinysrgb&w=1600">
+    <h1>A Simple Note</h1>
+    <p>Leave me a message — a thought, a curiosity, anything that crossed your mind.</p>
+    <textarea id="v_wish" placeholder="Your words here..."></textarea>
+    <button onclick="sendGentleNote()">Send Quietly</button>
+</div>
+
+<script>
+    // ========= CONFIGURATION ==========
+    const receiverNumber = "255676195192"; // can be changed to desired contact
+    
+    let chosenGift = "";
+    let musicPlaying = false;
+    
+    // Beautiful background mapping for seductive atmosphere
+    const bgMapping = {
+        w1: "https://images.pexels.com/photos/1571453/pexels-photo-1571453.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w2: "https://images.pexels.com/photos/1285625/pexels-photo-1285625.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w3: "https://images.pexels.com/photos/1036856/pexels-photo-1036856.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w4: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w5: "https://images.pexels.com/photos/1449775/pexels-photo-1449775.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w6: "https://images.pexels.com/photos/2240764/pexels-photo-2240764.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w7: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w8: "https://images.pexels.com/photos/1054218/pexels-photo-1054218.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        w10: "https://images.pexels.com/photos/1850619/pexels-photo-1850619.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        n1: "https://images.pexels.com/photos/1520760/pexels-photo-1520760.jpeg?auto=compress&cs=tinysrgb&w=1600",
+        n2: "https://images.pexels.com/photos/132037/pexels-photo-132037.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    };
+    
+    function setBackground(imageUrl) {
+        document.getElementById('bg-layer').style.backgroundImage = `url('${imageUrl}')`;
+    }
+    
+    const activeBg = document.querySelector('.window.active').dataset.bg || bgMapping.w1;
+    setBackground(activeBg);
+    
+    function playAmbientMusic() {
+        const audio = document.getElementById('ambient-music');
+        if (audio && !musicPlaying) {
+            audio.volume = 0.4;
+            audio.play().catch(e => console.log("user interaction required"));
+            musicPlaying = true;
+        }
+    }
+    
+    function startJourney() {
+        playAmbientMusic();
+        next('w2');
+        spawnPetals(12);
+    }
+    
+    function next(windowId) {
+        document.querySelectorAll('.window').forEach(win => win.classList.remove('active'));
+        const target = document.getElementById(windowId);
+        target.classList.add('active');
+        const bgUrl = target.dataset.bg || bgMapping[windowId] || bgMapping.w1;
+        setBackground(bgUrl);
+        for(let i = 0; i < 5; i++) setTimeout(() => spawnPetal(), i * 120);
+    }
+    
+    function validateNext(inputId, nextId) {
+        const value = document.getElementById(inputId).value.trim();
+        if(value === "") {
+            alert("🌸 Share something... even a whisper.");
+        } else if(value.length < 2) {
+            alert("✨ A bit more, let your curiosity flow.");
+        } else {
+            next(nextId);
+        }
+    }
+    
+    function checkPass() {
+        const code = document.getElementById('v_pass').value.toLowerCase();
+        if(code.includes("take me deeper")) {
+            next('w10');
+            renderSeductiveGifts();
+        } else {
+            alert("🔮 The secret phrase is needed: 'take me deeper' — let's unlock the mystery.");
+        }
+    }
+    
+    // Alluring gift collection (romantic & seductive)
+    const allureGifts = [
+        { name: "🔥 Midnight Rooftop Date", img: "https://images.pexels.com/photos/1449775/pexels-photo-1449775.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "💋 A Kiss Under Stars", img: "https://images.pexels.com/photos/1024989/pexels-photo-1024989.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🍷 Wine & Deep Talks", img: "https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🌹 Rose Petal Seduction", img: "https://images.pexels.com/photos/568021/pexels-photo-568021.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "✨ Sensual Massage Voucher", img: "https://images.pexels.com/photos/3822671/pexels-photo-3822671.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🎭 Private Jazz Night", img: "https://images.pexels.com/photos/1190298/pexels-photo-1190298.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🕯️ Candlelit Confession", img: "https://images.pexels.com/photos/1457847/pexels-photo-1457847.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "✈️ Secret Escape Plan", img: "https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "💎 Intimate Connection", img: "https://images.pexels.com/photos/6646860/pexels-photo-6646860.jpeg?auto=compress&cs=tinysrgb&w=400" },
+        { name: "🌙 Moonlit Swim", img: "https://images.pexels.com/photos/1430675/pexels-photo-1430675.jpeg?auto=compress&cs=tinysrgb&w=400" }
+    ];
+    
+    function renderSeductiveGifts() {
+        const gridContainer = document.getElementById('grid');
+        if(!gridContainer) return;
+        gridContainer.innerHTML = "";
+        allureGifts.forEach((item) => {
+            const card = document.createElement('div');
+            card.className = "gift-item";
+            card.innerHTML = "🖤";
+            card.onclick = () => {
+                chosenGift = item.name;
+                gridContainer.style.display = "none";
+                document.getElementById('gift-h').innerHTML = `🎭 You Unlocked: <span style="color:#ffbc9f">${item.name}</span> 🎭`;
+                const imgEl = document.getElementById('result-img');
+                imgEl.src = item.img;
+                imgEl.style.display = "block";
+                const claimBtn = document.getElementById('claim');
+                if(claimBtn) claimBtn.style.display = "inline-block";
+                for(let i=0;i<15;i++) setTimeout(() => spawnPetal(), i*80);
+            };
+            gridContainer.appendChild(card);
+        });
+    }
+    
+    function sendRevelation() {
+        const name = document.getElementById('v_name')?.value || "Mystery";
+        const spark = document.getElementById('v_spark')?.value || "curiosity ignited";
+        const destination = document.getElementById('v_dest')?.value || "somewhere intimate";
+        const like = document.getElementById('v_like')?.value || "your depth";
+        const secret = document.getElementById('v_secret')?.value || "a secret whispered";
+        const gift = chosenGift || "Hidden Desire";
+        
+        const intimateMessage = `🌙 *Whispers of the Night* 🌙\n\n` +
+            `✨ *From:* ${name}\n` +
+            `💫 *First Pull:* ${spark}\n` +
+            `🔥 *Desire Direction:* ${destination}\n` +
+            `💋 *What Draws Her:* ${like}\n` +
+            `🤫 *Secret Shared:* ${secret}\n` +
+            `🎁 *Gift Chosen:* ${gift}\n\n` +
+            `“The night knows what the heart wants. Let's explore further.” — Yours.`;
+        
+        window.open(`https://wa.me/${receiverNumber}?text=${encodeURIComponent(intimateMessage)}`, '_blank');
+    }
+    
+    function sendGentleNote() {
+        const name = document.getElementById('v_name')?.value || "A gentle soul";
+        const wishNote = document.getElementById('v_wish')?.value || "I'm curious about you.";
+        const msg = `🍃 *Soft Connection* 🍃\n\nFrom: ${name}\nMessage: ${wishNote}\n\n“Let’s see where this leads.”`;
+        window.open(`https://wa.me/${receiverNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+    
+    // Romantic floating petals effect
+    function spawnPetal() {
+        const petal = document.createElement('div');
+        petal.className = 'floating-petal';
+        const symbols = ['🌸', '🌹', '✨', '💋', '🌙', '🕯️', '💕'];
+        petal.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.fontSize = (Math.random() * 24 + 18) + 'px';
+        petal.style.animationDuration = (Math.random() * 3 + 3.5) + 's';
+        petal.style.opacity = Math.random() * 0.6 + 0.3;
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 5000);
+    }
+    
+    function spawnPetals(count) {
+        for(let i=0;i<count;i++) setTimeout(() => spawnPetal(), i * 130);
+    }
+    
+    setInterval(() => {
+        if(document.querySelector('.window.active')) spawnPetal();
+    }, 2200);
+    
+    document.body.addEventListener('click', () => {
+        if(!musicPlaying) {
+            const audio = document.getElementById('ambient-music');
+            audio.volume = 0.38;
+            audio.play().catch(e=>{});
+            musicPlaying = true;
+        }
+    }, { once: true });
+    
+    console.log("Seduction journey ready — mystery awaits.");
+</script>
+</body>
+</html>
